@@ -1,0 +1,9 @@
+{% extends "stay/base.html" %}
+{% block title %}Request saved — Amazon Lodge{% endblock %}
+{% block content %}
+<section class="booking-shell"><div class="booking-top"><a href="{% url 'rooms' %}">← Browse rooms</a></div><div class="section-wrap confirmation-content">{% include "stay/reservation_steps.html" %}
+  <div class="confirmation-mark" aria-hidden="true">✓</div><p class="eyebrow">Step 4 <span>/</span> Request saved</p><h1>Thank you, {{ reservation.name|truncatewords:1 }}.</h1><p class="booking-lead">Your reservation request has been saved in this local demo.</p>
+  <div class="confirmation-card"><p class="eyebrow">Reference <span>/</span> {{ reservation.reference }}</p><h2>{{ reservation.room_name }}</h2><p>{{ reservation.check_in|date:"j M Y" }} — {{ reservation.check_out|date:"j M Y" }} <span>·</span> {{ reservation.guests }} guest{{ reservation.guests|pluralize }}</p><p class="notice-text">This is an enquiry, not a confirmed reservation. No live availability was checked and no payment was taken. The demo does not email the lodge.</p></div>
+  <a class="button" href="{% url 'home' %}">Return to Amazon Lodge</a>
+</div></section>
+{% endblock %}

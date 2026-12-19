@@ -1,0 +1,9 @@
+{% extends "stay/base.html" %}
+{% block title %}Guest details — Amazon Lodge{% endblock %}
+{% block content %}
+<section class="booking-shell"><div class="booking-top"><a href="{% url 'rooms' %}">← Browse rooms</a></div><div class="section-wrap booking-content">{% include "stay/reservation_steps.html" %}
+  <p class="eyebrow">Your visit <span>/</span> Step 2 of 4</p><h1>Who’s travelling?</h1><p class="booking-lead">Add a name and a way for us to get back to you about this request.</p>
+  <div class="booking-grid"><form method="post" class="stack-form booking-form">{% csrf_token %}{% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>{% endfor %}<button class="button" type="submit">Review your request ↗</button><a class="text-link" href="{% url 'reservation_dates' %}">← Change dates or room</a></form>
+  <aside class="booking-summary"><p class="eyebrow">Your stay</p><h2>{{ room.name }}</h2><p>{{ selection.check_in }} <span>→</span> {{ selection.check_out }}</p><p>{{ selection.guests }} guest{{ selection.guests|pluralize }} <span>·</span> Up to {{ room.guests }} guests</p><hr><small>Sample rate: MWK {{ room.price|floatformat:0 }} per night. No charge is made.</small></aside></div>
+</div></section>
+{% endblock %}

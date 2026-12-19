@@ -1,0 +1,42 @@
+{% extends "stay/base.html" %}
+{% load static %}
+{% block title %}{{ page.title }} — Amazon Lodge{% endblock %}
+{% block content %}
+<section class="page-intro"><div class="section-wrap intro-row"><div><p class="eyebrow">{{ page.eyebrow }}</p><h1>{{ page.title }}</h1><p>{{ page.intro }}</p></div><p class="eyebrow intro-aside">Amazon Lodge <span>/</span> Jenda, Malawi</p></div></section>
+<section class="section-wrap editorial-feature">
+  <img src="{% static page.image %}" alt="{{ page.alt }}" width="1100" height="800">
+  <div class="editorial-copy"><p class="eyebrow">A little more</p><h2>{{ page.title }}</h2><p>{{ page.intro }}</p><a class="text-link" href="{% if page_key == 'dining' %}{% url 'contact' %}{% else %}{% url 'reservation_dates' %}{% endif %}">{% if page_key == 'dining' %}Ask us a question{% else %}Plan a stay{% endif %} ↗</a></div>
+</section>
+<section class="editorial-points"><div class="section-wrap point-grid">{% for heading, body in page.sections %}<article><p class="eyebrow">0{{ forloop.counter }} <span>/</span> {{ page_key }}</p><h2>{{ heading }}</h2><p>{{ body }}</p></article>{% endfor %}</div></section>
+{% if page_key == "dining" %}
+<section class="menu-section" aria-labelledby="sample-menu-heading">
+  <div class="section-wrap">
+    <div class="menu-heading">
+      <div><p class="eyebrow">The kitchen / sample menu</p><h2 id="sample-menu-heading">A day at the table</h2></div>
+      <p>Illustrative dishes and sample prices. Availability, ingredients and prices may change—please confirm with the lodge before visiting.</p>
+    </div>
+    <div class="menu-category-list">
+      {% for category in page.menu %}
+      <section class="menu-category" aria-labelledby="menu-{{ forloop.counter }}">
+        <header class="menu-category-heading">
+          <span class="meal-symbol" aria-hidden="true">{{ category.icon }}</span>
+          <div><p class="eyebrow">{{ category.time }}</p><h3 id="menu-{{ forloop.counter }}">{{ category.name }}</h3></div>
+        </header>
+        <div class="menu-items">
+          {% for name, description, price, photo, alt in category.items %}
+          <article class="menu-item">
+            <img class="menu-photo" src="{% static photo %}" alt="{{ alt }}" width="1000" height="667" loading="lazy" decoding="async">
+            <div class="menu-item-copy">
+              <div class="menu-item-title"><h4>{{ name }}</h4><strong>{{ price }}</strong></div>
+              <p>{{ description }}</p>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

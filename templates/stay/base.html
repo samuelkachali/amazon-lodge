@@ -1,0 +1,41 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <title>{% block title %}Amazon Lodge — Jenda, Malawi{% endblock %}</title>
+  <meta name="description" content="{% block description %}A welcoming lodge in Jenda, Malawi. Find your room, plan an unhurried stay and explore the plateau.{% endblock %}">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <script defer src="{% static 'js/site.js' %}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand-link" href="{% url 'home' %}" aria-label="Amazon Lodge home">{% include "stay/partials/logo.html" %}</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span class="sr-only">Menu</span></button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'rooms' %}">Stay</a>
+      <a href="{% url 'experiences' %}">Experiences</a>
+      <a href="{% url 'dining' %}">Dining</a>
+      <a href="{% url 'about' %}">Our lodge</a>
+      <a href="{% url 'location' %}">Location</a>
+      <a href="{% url 'contact' %}">Contact</a>
+      <a class="button button-small" href="{% url 'reservation_dates' %}">Plan a stay <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  {% if messages %}<div class="message-area" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div><a class="footer-mark" href="{% url 'home' %}"><span>Amazon</span> Lodge</a><p>A place to arrive and exhale.</p></div>
+      <div class="footer-links"><p class="eyebrow">Explore</p><a href="{% url 'rooms' %}">Rooms</a><a href="{% url 'experiences' %}">Experiences</a><a href="{% url 'dining' %}">Dining</a></div>
+      <div class="footer-links"><p class="eyebrow">Plan a visit</p><a href="{% url 'location' %}">Find us in Jenda</a><a href="{% url 'contact' %}">Contact the lodge</a><a href="{% url 'reservation_dates' %}">Reservation enquiry</a></div>
+    </div>
+    <div class="footer-bottom"><span>© Amazon Lodge · Jenda, Malawi</span><a href="#main">Back to top ↑</a></div>
+    <p class="demo-note">Rates and reservation forms are demonstration content; availability is not checked and no payment is taken.</p>
+  </footer>
+</body>
+</html>

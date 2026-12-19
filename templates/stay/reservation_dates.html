@@ -1,0 +1,16 @@
+{% extends "stay/base.html" %}
+{% block title %}Choose your dates — Amazon Lodge{% endblock %}
+{% block content %}
+<section class="booking-shell">
+  <div class="booking-top"><a href="{% url 'rooms' %}">← Browse rooms</a></div>
+  <div class="section-wrap booking-content">{% include "stay/reservation_steps.html" %}
+    <p class="eyebrow">Your visit <span>/</span> Step 1 of 4</p><h1>Choose your dates.</h1><p class="booking-lead">Tell us when you hope to visit. This is a request only; we don’t check live availability.</p>
+    <div class="booking-grid"><form method="post" class="stack-form booking-form">{% csrf_token %}
+      {% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{% if field.name == "check_in" %}Check-in{% elif field.name == "check_out" %}Check-out{% elif field.name == "room" %}Choose a room{% else %}Guests{% endif %}</label>{{ field }}{% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>{% endfor %}
+      {% if form.non_field_errors %}<div class="field-error">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="notice"><strong>Please note</strong><p>Rates and room information are demonstration content. Your request is not a confirmed booking and no payment is taken.</p></div>
+      <button class="button" type="submit">Continue to guest details ↗</button>
+    </form><aside class="booking-aside"><p class="eyebrow">A note before you begin</p><h2>One simple request.</h2><p>We’ll save your preferred dates and room so the lodge team can follow up. Submitting the form does not hold a room.</p><p class="eyebrow aside-foot">Jenda <span>/</span> Malawi</p></aside></div>
+  </div>
+</section>
+{% endblock %}

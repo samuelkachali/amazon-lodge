@@ -1,0 +1,17 @@
+{% extends "stay/base.html" %}
+{% block title %}Rooms & suites — Amazon Lodge{% endblock %}
+{% block content %}
+<section class="page-intro sand-bg"><div class="section-wrap intro-row"><div><p class="eyebrow">The stay <span>/</span> 02</p><h1>Rooms &amp; suites</h1><p>From a room among the trees to a cottage all to yourself. Choose the stay that suits you.</p></div><p class="eyebrow intro-aside">03 room types <span>/</span> Jenda</p></div></section>
+<section class="section-wrap listing-section">
+  <form class="filter-form" method="get" action="{% url 'rooms' %}">
+    <label><span class="sr-only">Price</span><select name="price" aria-label="Filter by maximum price"><option value="">Any price</option><option value="under-100000" {% if filters.price == "under-100000" %}selected{% endif %}>Under MWK 100,000</option><option value="under-150000" {% if filters.price == "under-150000" %}selected{% endif %}>Under MWK 150,000</option></select></label>
+    <label><span class="sr-only">Bed type</span><select name="bed" aria-label="Filter by bed type"><option value="">Any bed</option><option value="King bed" {% if filters.bed == "King bed" %}selected{% endif %}>King bed</option><option value="King + twin" {% if filters.bed == "King + twin" %}selected{% endif %}>King + twin</option></select></label>
+    <label><span class="sr-only">View</span><select name="view" aria-label="Filter by view"><option value="">Any view</option><option value="Forest view" {% if filters.view == "Forest view" %}selected{% endif %}>Forest view</option><option value="Plateau view" {% if filters.view == "Plateau view" %}selected{% endif %}>Plateau view</option><option value="Ridge view" {% if filters.view == "Ridge view" %}selected{% endif %}>Ridge view</option></select></label>
+    <label><span class="sr-only">Guests</span><select name="guests" aria-label="Minimum guest capacity"><option value="">Any capacity</option>{% for count in "1234" %}<option value="{{ count }}" {% if filters.guests == count %}selected{% endif %}>{{ count }}+ guests</option>{% endfor %}</select></label>
+    <button class="button filter-button" type="submit">Apply filters</button>
+    {% if filters.price or filters.bed or filters.view or filters.guests %}<a class="text-link clear-link" href="{% url 'rooms' %}">Clear filters</a>{% endif %}
+  </form>
+  <p class="eyebrow result-count">{{ rooms|length }} room type{{ rooms|length|pluralize }}</p>
+  {% if rooms %}<div class="room-grid">{% for room in rooms %}{% include "stay/partials/room_card.html" %}{% endfor %}</div>{% else %}<div class="empty-state"><p class="eyebrow">No rooms match those filters</p><h2>Try a different view.</h2><p>Adjust your choices to see the rooms we have listed.</p><a class="button" href="{% url 'rooms' %}">Show all rooms</a></div>{% endif %}
+</section>
+{% endblock %}

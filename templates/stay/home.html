@@ -1,0 +1,65 @@
+{% extends "stay/base.html" %}
+{% load static %}
+{% block title %}Amazon Lodge — A little closer to the wild, Jenda{% endblock %}
+{% block content %}
+<section class="home-hero">
+  <img class="hero-image" src="{% static 'images/WhatsApp Image 2026-11-29 at 13.15.07 (2).jpeg' %}" alt="" aria-hidden="true" width="1080" height="720">
+  <div class="hero-copy">
+    <p class="eyebrow light">Jenda <span>/</span> Malawi</p>
+    <h1>A little closer<br>to the <em>quiet.</em></h1>
+    <p>A small lodge among the trees, with the whole plateau on your doorstep.</p>
+    <a class="text-link light-link" href="{% url 'rooms' %}">Find your room <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="hero-caption">01 <span>/</span> An evening at Amazon Lodge</div>
+</section>
+<section class="availability-wrap" aria-label="Plan your stay">
+  <form class="availability-form" action="{% url 'reservation_dates' %}" method="get">
+    <label><span class="eyebrow">Check in</span><input type="date" name="check_in" aria-label="Check-in date" required></label>
+    <label><span class="eyebrow">Check out</span><input type="date" name="check_out" aria-label="Check-out date" required></label>
+    <label><span class="eyebrow">Guests</span><select name="guests" aria-label="Number of guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select></label>
+    <button class="button" type="submit">Start an enquiry <span aria-hidden="true">↗</span></button>
+  </form>
+  <p class="form-disclaimer">A reservation request only — no live availability check or payment.</p>
+</section>
+<section class="intro-section section-wrap">
+  <div class="intro-copy">
+    <p class="eyebrow">01 <span>/</span> The lodge</p>
+    <h2>Where the plateau<br>slows you down.</h2>
+    <p>Amazon is a small lodge in Jenda. Come for dawn walks and dinner at the lodge; stay for the kind of quiet you only notice once you’re here.</p>
+    <a class="text-link" href="{% url 'about' %}">Get to know Amazon <span aria-hidden="true">↗</span></a>
+  </div>
+  <img class="intro-photo" src="{% static 'images/WhatsApp Image 2026-11-29 at 13.15.08 (1).jpeg' %}" alt="Amazon Lodge sign and guest buildings behind the garden hedges" loading="lazy" width="1080" height="720">
+</section>
+<section class="rooms-band">
+  <div class="section-wrap">
+    <div class="section-heading">
+      <div><p class="eyebrow">02 <span>/</span> Stay your way</p><h2>Rooms with a view</h2></div>
+      <a class="button" href="{% url 'rooms' %}">Explore all rooms <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="room-grid">{% for room in rooms %}{% include "stay/partials/room_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+<section class="experience-band">
+  <div class="section-wrap">
+    <p class="eyebrow light">03 <span>/</span> Make it yours</p>
+    <h2>Days at <span>Amazon.</span></h2>
+    <div class="experience-list">
+      <a href="{% url 'experiences' %}"><span class="accent-mark">↗</span><strong>Explore the plateau</strong><small>Forest walks and wide-open views.</small></a>
+      <a href="{% url 'dining' %}"><span class="accent-mark">↗</span><strong>Eat at the lodge</strong><small>Seasonal plates, close to home.</small></a>
+      <a href="{% url 'experiences' %}"><span class="accent-mark">↗</span><strong>End by the fire</strong><small>A warm spot to watch the stars appear.</small></a>
+    </div>
+  </div>
+</section>
+<section class="guestbook section-wrap">
+  <p class="eyebrow">04 <span>/</span> Guestbook</p>
+  <div class="stars" aria-label="Five stars">★★★★★</div>
+  <blockquote>“We came for the view and stayed an extra night for the quiet.”</blockquote>
+  <p class="eyebrow">A sample guestbook note <span>/</span> Couples’ stay</p>
+</section>
+<section class="location-band">
+  <div class="section-wrap location-inner">
+    <div><p class="eyebrow">05 <span>/</span> Find us</p><h2>In Jenda.</h2><p>Find us in Jenda in northern Malawi. Get in touch before you travel for local arrival guidance.</p><a class="button" href="{% url 'location' %}">Plan your arrival <span aria-hidden="true">↗</span></a></div>
+    <div class="map-art" role="img" aria-label="Illustrated route lines across the green Jenda highlands"><span class="map-tag">● &nbsp;Amazon Lodge</span><span class="map-label">JENDA · MALAWI</span></div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% load static %}
+<article class="room-card">
+  <a class="room-photo" href="{% url 'room_detail' room.slug %}"><img src="{% static room.image %}" alt="{{ room.alt }}" loading="lazy" width="1000" height="700"><span class="photo-index">{{ room.view }}</span></a>
+  <div class="room-card-body">
+    <p class="eyebrow">{{ room.size }} m² <span>/</span> {{ room.guests }} guests</p>
+    <h3><a href="{% url 'room_detail' room.slug %}">{{ room.name }}</a></h3>
+    <p class="room-meta">{{ room.bed }} <span>·</span> {{ room.view }}</p>
+    <div class="room-card-bottom"><span>From <strong>MWK {{ room.price|floatformat:0 }}</strong> / night</span><a href="{% url 'room_detail' room.slug %}">View room ↗</a></div>
+  </div>
+</article>

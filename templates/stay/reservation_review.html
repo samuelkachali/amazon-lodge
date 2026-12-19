@@ -1,0 +1,10 @@
+{% extends "stay/base.html" %}
+{% block title %}Review request — Amazon Lodge{% endblock %}
+{% block content %}
+<section class="booking-shell"><div class="booking-top"><a href="{% url 'rooms' %}">← Browse rooms</a></div><div class="section-wrap booking-content">{% include "stay/reservation_steps.html" %}
+  <p class="eyebrow">Your visit <span>/</span> Step 3 of 4</p><h1>Take one last look.</h1><p class="booking-lead">Your details will be saved as a request for the lodge to review.</p>
+  <div class="booking-grid"><div class="review-card"><p class="eyebrow">Stay details</p><h2>{{ room.name }}</h2><p>{{ check_in|date:"j M Y" }} — {{ check_out|date:"j M Y" }} <span>·</span> {{ nights }} night{{ nights|pluralize }}</p><p>{{ selection.guests }} guest{{ selection.guests|pluralize }} <span>·</span> MWK {{ room.price|floatformat:0 }} / night (sample rate)</p><hr><p class="eyebrow">Lead guest</p><h3>{{ details.name }}</h3><p>{{ details.email }}{% if details.phone %}<br>{{ details.phone }}{% endif %}</p>{% if details.notes %}<p class="review-notes">{{ details.notes }}</p>{% endif %}<a class="text-link" href="{% url 'reservation_details' %}">Edit guest details ↗</a></div>
+  <aside class="booking-summary"><p class="eyebrow">Before you send</p><h2>This is not a confirmed stay.</h2><p>We don’t check live availability or collect payment. The lodge team can follow up about your request.</p><hr><form method="post">{% csrf_token %}<button class="button button-full" type="submit">Save reservation request ↗</button></form></aside></div>
+  <p class="demo-note in-flow">For demonstration purposes only. This local app does not send email or make a payment.</p>
+</div></section>
+{% endblock %}

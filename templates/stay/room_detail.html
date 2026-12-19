@@ -1,0 +1,14 @@
+{% extends "stay/base.html" %}
+{% load static %}
+{% block title %}{{ room.name }} — Amazon Lodge{% endblock %}
+{% block content %}
+<section class="section-wrap detail-page">
+  <a class="eyebrow back-link" href="{% url 'rooms' %}">← All rooms</a>
+  <div class="detail-title"><div><p class="eyebrow">01 <span>/</span> {{ room.view }}</p><h1>{{ room.name }}</h1><p>{{ room.size }} m² <span>·</span> {{ room.bed }} <span>·</span> Up to {{ room.guests }} guests</p></div><div class="detail-book"><strong>From MWK {{ room.price|floatformat:0 }} / night</strong><a class="button" href="{% url 'reservation_dates' %}?room={{ room.slug }}&guests=2">Enquire about this room ↗</a></div></div>
+  <div class="detail-image"><img src="{% static room.image %}" alt="{{ room.alt }}" width="1000" height="700"></div>
+  <div class="detail-content">
+    <div><p class="eyebrow">Your stay</p><h2>{{ room.summary }}</h2><p>{{ room.description }}</p><div class="amenities"><p class="eyebrow">Room amenities</p><ul>{% for amenity in room.amenities %}<li>{{ amenity }}</li>{% endfor %}</ul></div><p class="eyebrow check-times">Check-in 14:00 <span>/</span> Check-out 11:00</p></div>
+    <aside class="rate-panel"><p class="eyebrow">Your room</p><h3>From MWK {{ room.price|floatformat:0 }} <small>/ night</small></h3><p>Breakfast included <span>·</span> Sleeps {{ room.guests }}</p><hr><p>Rates shown are editable demonstration prices. Submit an enquiry to ask about your dates.</p><a class="button button-full" href="{% url 'reservation_dates' %}?room={{ room.slug }}&guests=2">Make a reservation request ↗</a></aside>
+  </div>
+</section>
+{% endblock %}
