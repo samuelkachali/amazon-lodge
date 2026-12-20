@@ -12,6 +12,12 @@ class PublicPagesTests(TestCase):
                 response = self.client.get(reverse(route))
                 self.assertEqual(response.status_code, 200)
 
+    def test_tag_manager_is_in_shared_site_template(self):
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, "GTM-MRRHVJG7")
+        self.assertContains(response, "googletagmanager.com/gtm.js")
+        self.assertContains(response, "googletagmanager.com/ns.html")
+
     def test_dining_page_lists_sample_meals_and_mwk_prices(self):
         response = self.client.get(reverse("dining"))
         self.assertEqual(response.status_code, 200)

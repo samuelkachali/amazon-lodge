@@ -7,10 +7,19 @@
   <meta name="theme-color" content="#f7f4ed">
   <title>{% block title %}Amazon Lodge — Jenda, Malawi{% endblock %}</title>
   <meta name="description" content="{% block description %}A welcoming lodge in Jenda, Malawi. Find your room, plan an unhurried stay and explore the plateau.{% endblock %}">
+  <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MRRHVJG7');
+  </script>
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
   <script defer src="{% static 'js/site.js' %}"></script>
 </head>
 <body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MRRHVJG7"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand-link" href="{% url 'home' %}" aria-label="Amazon Lodge home">{% include "stay/partials/logo.html" %}</a>
